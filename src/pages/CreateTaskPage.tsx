@@ -13,7 +13,7 @@ function CreateTaskPage() {
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<Task["status"] | "">("");
   const [priority, setPriority] = useState<Task["priority"] | "">("");
-  const [projectId, setProjectId] = useState<number | null>(null);
+  const [projectId, setProjectId] = useState<Task["projectId"] | null>(null);
   const [dueDate, setDueDate] = useState("");
   const {projects, loading: projectsLoading, error: projectsError, fetchProjects} = useProjects();
 
@@ -138,7 +138,7 @@ function CreateTaskPage() {
     }
   }
 
-  function handleProjectChange(value: number | null) {
+  function handleProjectChange(value: Task["projectId"] | null) {
     setProjectId(value);
 
     if(value) {

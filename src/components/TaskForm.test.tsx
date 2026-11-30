@@ -47,7 +47,7 @@ const focusCases = [
 
 const mockProjects = [
   {
-    id: 1,
+    id: "1",
     name: "IP Australia",
     description: "Navigator project",
     status: "active" as const
@@ -392,7 +392,7 @@ test("renders projects and handles project and due date changes", async () => {
 
   await user.selectOptions(projectSelect, "1");
 
-  expect(onProjectChange).toHaveBeenCalledWith(1);
+  expect(onProjectChange).toHaveBeenCalledWith("1");
 
   // Due date
   const dueDate = screen.getByLabelText("Due date");

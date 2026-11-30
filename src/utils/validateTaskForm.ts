@@ -5,7 +5,7 @@ type TaskFormValues = {
   description: string;
   status: Task["status"] | "";
   priority: Task["priority"] | "";
-  projectId: number | null;
+  projectId: Task["projectId"] | null;
 };
 
 export type TaskFormErrors = {

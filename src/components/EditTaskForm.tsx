@@ -19,7 +19,7 @@ function EditTaskForm({task, projects, projectsLoading, projectsError, fetchProj
   const [description, setDescription] = useState(task.description);
   const [status, setStatus] = useState<Task["status"] | "">(task.status);
   const [priority, setPriority] = useState<Task["priority"] | "">(task.priority);
-  const [projectId, setProjectId] = useState<number | null>(task.projectId);
+  const [projectId, setProjectId] = useState<Task["projectId"] | null>(task.projectId);
   const [dueDate, setDueDate] = useState(task.dueDate ?? "");
 
   const [errors, setErrors] = useState<TaskFormErrors>({
@@ -143,7 +143,7 @@ function EditTaskForm({task, projects, projectsLoading, projectsError, fetchProj
     }
   }
 
-  function handleProjectChange(value: number | null) {
+  function handleProjectChange(value: Task["projectId"] | null) {
     setProjectId(value);
 
     if(value !== null) {

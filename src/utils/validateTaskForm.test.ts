@@ -6,7 +6,7 @@ const validValues = {
   description: "Improve keyboard navigation",
   status: "todo",
   priority: "high",
-  projectId: 1
+  projectId: "1"
 } as const;
 
 const invalidCases = [
@@ -96,7 +96,7 @@ test.each(invalidCases)("returns an error when $field is invalid", ({ field, val
 test("accepts project ID 0", () => {
   const values = {
     ...validValues,
-    projectId: 0
+    projectId: "0"
   };
 
   const result = validateTaskForm(values);

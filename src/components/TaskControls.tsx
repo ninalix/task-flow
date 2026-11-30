@@ -7,8 +7,8 @@ type TaskControlsProps = {
   onStatusFilterChange: (value: Task["status"] | null) => void;
   priorityFilter: Task["priority"] | null;
   onPriorityFilterChange: (value: Task["priority"] | null) => void;
-  selectedProjectId: number | null;
-  onSelectedProjectIdChange: (value: number | null) => void;
+  selectedProjectId: Task["projectId"] | null;
+  onSelectedProjectIdChange: (value: Task["projectId"] | null) => void;
   sortOrder: TaskSortOrder;
   onSortOrderChange: (value: TaskSortOrder) => void;
   projects: Project[];
@@ -92,7 +92,7 @@ function TaskControls({searchTerm, onSearchChange, statusFilter, onStatusFilterC
             value={selectedProjectId ?? ""}
             onChange={(e) =>
               onSelectedProjectIdChange(
-                e.target.value === "" ? null : Number(e.target.value)
+                e.target.value === "" ? null : e.target.value
               )
             }
           >

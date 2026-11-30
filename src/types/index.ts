@@ -1,5 +1,5 @@
 export type Project = {
-  id: number;
+  id: string;
   name: string;
   description: string;
   deadline?: string;
@@ -7,13 +7,13 @@ export type Project = {
 };
 
 export type Task = {
-  id: number;
+  id: string;
   title: string;
   description: string;
   status: "backlog" | "todo" | "in-progress" | "done";
   priority: "critical" | "high" | "medium" | "low";
   dueDate?: string;
-  projectId: number;
+  projectId: string;
 };
 
 export type TaskSortOrder = "default" | "due-asc" | "due-desc";

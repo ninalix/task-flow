@@ -40,7 +40,7 @@ function TaskDetailPage() {
     return <p>No task found.</p>;
   } 
 
-  const project = projects.find((project) => Number(project.id) === task.projectId);
+  const project = projects.find((project) => project.id === task.projectId);
 
   let projectContent: string;
 

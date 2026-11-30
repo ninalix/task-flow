@@ -1,21 +1,21 @@
 {
   "projects": [
     {
-      "id": 1,
+      "id": "1",
       "name": "IP Australia IP First Response",
       "description": "A digital guidance tool that helps users understand intellectual property options based on their situation and existing rights.",
       "deadline": "2026-12-31",
       "status": "active"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Administrative Review Tribunal",
       "description": "Enhancement and accessibility work for reusable content components across the ART website.",
       "deadline": "2027-02-17",
       "status": "active"
     },
     {
-      "id":3,
+      "id":"3",
       "name": "ATO Essentials to Strengthen Your Small Business",
       "description": "An accessible online learning experience providing practical guidance and resources for small business owners.",
       "status": "completed"
@@ -29,7 +29,7 @@
       "status": "todo",
       "priority": "medium",
       "dueDate": "2027-01-20",
-      "projectId": 1
+      "projectId": "1"
     },
     {
       "id": "103",
@@ -37,7 +37,7 @@
       "description": "Update the blog author presentation and ensure author information is displayed consistently across articles.",
       "status": "in-progress",
       "priority": "medium",
-      "projectId": 1
+      "projectId": "1"
     },
     {
       "id": "201",
@@ -46,7 +46,7 @@
       "status": "backlog",
       "priority": "medium",
       "dueDate": "2027-03-05",
-      "projectId": 2
+      "projectId": "2"
     },
     {
       "id": "202",
@@ -55,7 +55,7 @@
       "status": "todo",
       "priority": "medium",
       "dueDate": "2026-12-20",
-      "projectId": 2
+      "projectId": "2"
     },
     {
       "id": "203",
@@ -63,7 +63,7 @@
       "description": "Update reusable interface components to support right-to-left layouts for Arabic content.",
       "status": "done",
       "priority": "low",
-      "projectId": 2
+      "projectId": "2"
     },
     {
       "id": "204",
@@ -72,7 +72,7 @@
       "status": "backlog",
       "priority": "high",
       "dueDate": "2027-02-15",
-      "projectId": 2
+      "projectId": "2"
     },
     {
       "id": "301",
@@ -81,7 +81,7 @@
       "status": "todo",
       "priority": "high",
       "dueDate": "2026-10-31",
-      "projectId": 3
+      "projectId": "3"
     },
     {
       "id": "302",
@@ -90,7 +90,7 @@
       "status": "backlog",
       "priority": "medium",
       "dueDate": "2026-12-15",
-      "projectId": 3
+      "projectId": "3"
     },
     {
       "id": "303",
@@ -99,7 +99,7 @@
       "status": "in-progress",
       "priority": "critical",
       "dueDate": "2027-02-20",
-      "projectId": 3
+      "projectId": "3"
     },
     {
       "id": "304",
@@ -107,31 +107,7 @@
       "description": "Complete an accessibility review of H5P learning interactions using keyboard navigation and screen readers.",
       "status": "done",
       "priority": "low",
-      "projectId": 3
-    },
-    {
-      "title": "Test task",
-      "description": "Test task Test taskTest taskTest taskTest taskTest taskTest taskTest task",
-      "status": "backlog",
-      "priority": "low",
-      "projectId": 2,
-      "id": "cPEDTJ1wO1E"
-    },
-    {
-      "title": "TYest",
-      "description": "testtesttesttesttesttesttesttesttest",
-      "status": "backlog",
-      "priority": "high",
-      "projectId": 1,
-      "id": "ggmentoV2Ec"
-    },
-    {
-      "title": "s",
-      "description": "s",
-      "status": "backlog",
-      "priority": "critical",
-      "projectId": 1,
-      "id": "8qDCGDb7ZQI"
+      "projectId": "3"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -9,17 +9,17 @@ import useProjects from "../hooks/useProjects";
 import type { Task, Project } from "../types";
 
 const mockTask: Task = {
-  id: 101,
+  id: "101",
   title: "Fix accessibility issue",
   description: "Improve keyboard navigation",
   status: "todo",
   priority: "high",
-  projectId: 1
+  projectId: "1"
 };
 
 const mockProjects: Project[] = [
   {
-    id: 1,
+    id: "1",
     name: "IP Australia",
     description: "IP Australia Navigator project",
     status: "active"
