@@ -6,7 +6,7 @@ import TaskForm from "../components/TaskForm";
 import validateTaskForm from "../utils/validateTaskForm";
 import type { TaskFormErrors } from "../utils/validateTaskForm";
 import TaskFormLayout from "../components/TaskFormLayout";
-import { API_BASE_URL } from "../config/api";
+import { taskRepository } from "../api";
 
 function CreateTaskPage() {
   const [title, setTitle] = useState("");
@@ -69,19 +69,7 @@ function CreateTaskPage() {
     setSaveError("");
 
     try {
-      const response = await fetch(`${API_BASE_URL}/tasks`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(newTask)
-      });
-
-      if(!response.ok) {
-        throw new Error("Failed to create task.");
-      }
-
-      const createdTask: Task = await response.json();
+      const createdTask = await taskRepository.createTask(newTask);
       navigate(`/tasks/${createdTask.id}`);
     } catch(saveError) {
       if(saveError instanceof Error) {

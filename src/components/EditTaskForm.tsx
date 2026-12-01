@@ -4,7 +4,7 @@ import type { Task, CreateTaskInput, Project } from "../types";
 import type { TaskFormErrors } from "../utils/validateTaskForm";
 import TaskForm from "./TaskForm";
 import validateTaskForm from "../utils/validateTaskForm";
-import { API_BASE_URL } from "../config/api";
+import { taskRepository } from "../api";
 
 type EditTaskFormProps = {
   task: Task;
@@ -74,19 +74,7 @@ function EditTaskForm({task, projects, projectsLoading, projectsError, fetchProj
     setSaveError("");
 
     try { 
-      const response = await fetch(`${API_BASE_URL}/tasks/${task.id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(editTask)
-      });
-
-      if(!response.ok) {
-        throw new Error("Failed to update task.");
-      }
-
-      const updatedTask: Task = await response.json();
+      const updatedTask = await taskRepository.updateTask(task.id, editTask);
       navigate(`/tasks/${updatedTask.id}`);
     } catch(saveError) {
       if(saveError instanceof Error) {

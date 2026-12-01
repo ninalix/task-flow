@@ -73,7 +73,7 @@ export const httpTaskRepository: TaskRepository = {
     });
 
     if(!response.ok) {
-      throw new Error("Failed to delete task");
+      throw new Error("Failed to delete task.");
     }
   },
 };

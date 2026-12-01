@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Task } from "../types";
-import { API_BASE_URL } from "../config/api";
+import { taskRepository } from "../api";
 
 function useTask(id: string | undefined) {
   const [task, setTask] = useState<Task | null>(null);
@@ -24,22 +24,14 @@ function useTask(id: string | undefined) {
     setTask(null);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/tasks/${id}`, {
-        signal
-      });
+      const data = await taskRepository.getTask(id, signal);
 
-      if(response.status === 404) {
+      if (signal?.aborted) return;
+
+      if(data === null) {
         setNotFound(true);
         return;
       }
-      
-      if(!response.ok) {
-        throw new Error("Failed to fetch task.");
-      }
-
-      const data: Task = await response.json();
-
-      if (signal?.aborted) return;
 
       setTask(data);
     } catch(error) {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Project } from "../types";
-import { API_BASE_URL } from "../config/api";
+import { projectRepository } from "../api";
 
 function useProjects() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -12,15 +12,7 @@ function useProjects() {
     setError("");
 
     try {
-      const response = await fetch(`${API_BASE_URL}/projects`, {
-        signal
-      });
-
-      if(!response.ok) {
-        throw new Error("Failed to fetch projects.");
-      }
-
-      const data: Project[] = await response.json();
+      const data = await projectRepository.getProjects(signal);
       
       if (signal?.aborted) return;
 

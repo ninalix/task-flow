@@ -6,7 +6,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import Button from "../components/ui/Button";
 import Badge from "../components/ui/Badge";
 import { statusVariants, priorityVariants } from "../utils/taskVariants";
-import { API_BASE_URL } from "../config/api";
+import { taskRepository } from "../api";
 
 function TaskDetailPage() {
   const params = useParams();
@@ -70,13 +70,7 @@ function TaskDetailPage() {
     setDeleteError("");
 
     try {
-      const response = await fetch(`${API_BASE_URL}/tasks/${task.id}`, {
-        method: "DELETE"
-      });
-
-      if(!response.ok) {
-        throw new Error("Failed to delete task.");
-      }
+      await taskRepository.deleteTask(task.id);
 
       navigate("/tasks");
     } catch(error) {
