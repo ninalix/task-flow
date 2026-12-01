@@ -12,7 +12,7 @@ export type Task = {
   description: string;
   status: "backlog" | "todo" | "in-progress" | "done";
   priority: "critical" | "high" | "medium" | "low";
-  dueDate?: string;
+  dueDate?: string | null;
   projectId: string;
 };
 

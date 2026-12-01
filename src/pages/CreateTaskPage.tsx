@@ -62,7 +62,7 @@ function CreateTaskPage() {
       status,
       priority,
       projectId,
-      dueDate: dueDate || undefined
+      dueDate: dueDate || null
     };
 
     setSaving(true);
