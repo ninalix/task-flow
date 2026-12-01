@@ -4,7 +4,7 @@ export type CreateTaskInput = Omit<Task, "id">;
 export type UpdateTaskInput = Partial<CreateTaskInput>;
 
 export interface TaskRepository {
-  getTasks(): Promise<Task[]>;
+  getTasks(signal?: AbortSignal): Promise<Task[]>;
   getTask(id: string, signal?: AbortSignal): Promise<Task | null>;
   createTask(task: CreateTaskInput): Promise<Task>;
   updateTask(id: string, task: UpdateTaskInput): Promise<Task>;
