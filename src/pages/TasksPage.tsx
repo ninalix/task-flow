@@ -13,7 +13,7 @@ function TasksPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<Task["status"] | null>(null);
   const [priorityFilter, setPriorityFilter] = useState<Task["priority"] | null>(null);
-  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<Task["projectId"] | null>(null);
 
   const [sortOrder, setSortOrder] = useState<TaskSortOrder>("default");
 

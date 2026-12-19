@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Task } from "../types";
-import { API_BASE_URL } from "../config/api";
+import { taskRepository } from "../api";
 
 function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -12,13 +12,7 @@ function useTasks() {
     setError("");
 
     try {
-      const response = await fetch(`${API_BASE_URL}/tasks`);
-
-      if(!response.ok) {
-        throw new Error("Failed to fetch tasks.");
-      }
-
-      const data: Task[] = await response.json();
+      const data = await taskRepository.getTasks();
       setTasks(data);
     } catch(error) {
       if(error instanceof Error) {

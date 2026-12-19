@@ -4,7 +4,7 @@ import type { Task, CreateTaskInput, Project } from "../types";
 import type { TaskFormErrors } from "../utils/validateTaskForm";
 import TaskForm from "./TaskForm";
 import validateTaskForm from "../utils/validateTaskForm";
-import { API_BASE_URL } from "../config/api";
+import { taskRepository } from "../api";
 
 type EditTaskFormProps = {
   task: Task;
@@ -19,7 +19,7 @@ function EditTaskForm({task, projects, projectsLoading, projectsError, fetchProj
   const [description, setDescription] = useState(task.description);
   const [status, setStatus] = useState<Task["status"] | "">(task.status);
   const [priority, setPriority] = useState<Task["priority"] | "">(task.priority);
-  const [projectId, setProjectId] = useState<number | null>(task.projectId);
+  const [projectId, setProjectId] = useState<Task["projectId"] | null>(task.projectId);
   const [dueDate, setDueDate] = useState(task.dueDate ?? "");
 
   const [errors, setErrors] = useState<TaskFormErrors>({
@@ -67,26 +67,14 @@ function EditTaskForm({task, projects, projectsLoading, projectsError, fetchProj
       status,
       priority,
       projectId,
-      dueDate: dueDate || undefined
+      dueDate: dueDate || null
     };
 
     setSaving(true);
     setSaveError("");
 
     try { 
-      const response = await fetch(`${API_BASE_URL}/tasks/${task.id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(editTask)
-      });
-
-      if(!response.ok) {
-        throw new Error("Failed to update task.");
-      }
-
-      const updatedTask: Task = await response.json();
+      const updatedTask = await taskRepository.updateTask(task.id, editTask);
       navigate(`/tasks/${updatedTask.id}`);
     } catch(saveError) {
       if(saveError instanceof Error) {
@@ -143,7 +131,7 @@ function EditTaskForm({task, projects, projectsLoading, projectsError, fetchProj
     }
   }
 
-  function handleProjectChange(value: number | null) {
+  function handleProjectChange(value: Task["projectId"] | null) {
     setProjectId(value);
 
     if(value !== null) {

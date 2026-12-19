@@ -5,12 +5,12 @@ import TaskItem from "./TaskItem";
 import type { Task, Project } from "../types";
 
 const task: Task = {
-  id: 101,
+  id: "101",
   title: "Fix accessibility issue",
   description: "Improve keyboard navigation",
   status: "todo",
   priority: "high",
-  projectId: 1
+  projectId: "1"
 };
 
 const taskWithDueDate: Task = {
@@ -20,13 +20,13 @@ const taskWithDueDate: Task = {
 
 const mockProjects: Project[] = [
   {
-    id: 1,
+    id: "1",
     name: "IP Australia",
     description: "Navigator project",
     status: "active",
   },
   {
-    id: 2,
+    id: "2",
     name: "ART",
     description: "Tribunal project",
     status: "active",

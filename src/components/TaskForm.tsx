@@ -16,8 +16,8 @@ export type TaskFormProps = {
   onStatusChange: (value: Task["status"] | "") => void;
   priority: Task["priority"] | "";
   onPriorityChange: (value: Task["priority"] | "") => void;
-  projectId: number | null;
-  onProjectChange: (value: number | null) => void;
+  projectId: Task["projectId"] | null;
+  onProjectChange: (value: Task["projectId"] | null) => void;
   dueDate: string;
   onDueDateChange: (value: string) => void;
   projects: Project[];
@@ -149,7 +149,7 @@ function TaskForm({title, onTitleChange, description, onDescriptionChange, statu
                 onProjectChange(
                   e.target.value === ""
                     ? null
-                    : Number(e.target.value)
+                    : e.target.value
                 );
               }}
               error={errors.project}

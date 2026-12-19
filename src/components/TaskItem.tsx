@@ -9,7 +9,7 @@ type TaskItemProps = {
 }
 
 function TaskItem({ task, projects }: TaskItemProps) {
-  const project = projects.find((project) => Number(project.id) === task.projectId);
+  const project = projects.find((project) => project.id === task.projectId);
 
   const formattedDate = task.dueDate
   ? new Date(`${task.dueDate}T00:00:00`).toLocaleDateString("en-AU", {

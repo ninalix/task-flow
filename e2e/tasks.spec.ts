@@ -280,3 +280,33 @@ test("traps keyboard focus inside delete dialog", async ({page, request}) => {
   // 10. Verify Delete task button is focused
   await expect(confirmButton).toBeFocused();
 });
+
+test("clears an existing due date when editing a task", async ({page, request}) => {
+  const task = await createTestTask(request);
+
+  await page.goto(`/tasks/${task.id}/edit`);
+
+  const dueDate = page.getByLabel("Due date");
+
+  await expect(dueDate).toHaveValue("2026-12-31");
+
+  await dueDate.fill("");
+
+  const responsePromise = page.waitForResponse(
+    response => new URL(response.url()).pathname === `/tasks/${task.id}` &&
+    response.request().method() === "PATCH"
+  );
+
+  await page.getByRole("button", { name: "Save changes"}).click();
+
+  const saveResponse = await responsePromise;
+  expect(saveResponse.status()).toBe(200);
+
+  await expect(page).toHaveURL(`/tasks/${task.id}`);
+
+  await expect(page.getByText("No due date")).toBeVisible();
+
+  await page.reload();
+
+  await expect(page.getByText("No due date")).toBeVisible();
+});
